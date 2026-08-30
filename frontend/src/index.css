@@ -1,0 +1,38 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root { color-scheme: light; }
+  .dark { color-scheme: dark; }
+
+  html, body, #root { height: 100%; }
+  body {
+    @apply font-sans antialiased bg-[#F5F6F8] text-ink-950
+           dark:bg-ink-950 dark:text-white;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'tnum';
+  }
+
+  /* Foco visível sempre. Remover outline sem substituto quebra o teclado. */
+  :focus-visible { @apply outline-none ring-2 ring-royal-500 ring-offset-2
+                          ring-offset-white dark:ring-offset-ink-950 rounded-lg; }
+
+  /* Números em tabela alinham por coluna. */
+  .tabular { font-variant-numeric: tabular-nums; }
+
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { @apply bg-black/15 dark:bg-white/10 rounded-full border-2 border-transparent bg-clip-padding; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-black/25 dark:bg-white/20; }
+}
+
+@layer components {
+  .surface { @apply bg-white dark:bg-ink-900 border border-black/[.07] dark:border-white/[.07]; }
+  .surface-2 { @apply bg-[#FAFBFC] dark:bg-ink-850 border border-black/[.06] dark:border-white/[.06]; }
+  .divider { @apply border-black/[.07] dark:border-white/[.07]; }
+  .muted { @apply text-steel-500 dark:text-steel-400; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

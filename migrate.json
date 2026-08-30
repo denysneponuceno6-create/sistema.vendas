@@ -1,0 +1,7 @@
+{
+  "databaseUrl": { "ENV": "DATABASE_URL" },
+  "migrationsTable": "pgmigrations",
+  "dir": "sql",
+  "direction": "up",
+  "verbose": true
+}
